@@ -1,0 +1,32 @@
+{
+  "task": "Sales Prediction using Python",
+  "dataset_rows": 200,
+  "features": [
+    "TV",
+    "Radio",
+    "Newspaper"
+  ],
+  "target": "Sales (thousands of units)",
+  "correlation_with_sales": {
+    "TV": 0.7822,
+    "Radio": 0.5762,
+    "Newspaper": 0.2283,
+    "Sales": 1.0
+  },
+  "cross_validation_r2": {
+    "Linear Regression": 0.8595,
+    "Ridge Regression": 0.8597,
+    "Random Forest": 0.9701,
+    "Gradient Boosting": 0.9697
+  },
+  "best_model": "Random Forest",
+  "test_r2": 0.9826,
+  "test_mae": 0.6139,
+  "test_rmse": 0.7406,
+  "linear_coefficients_per_1000_dollars": {
+    "TV": 0.0458,
+    "Radio": 0.1885,
+    "Newspaper": -0.001
+  },
+  "example_forecast_tv150_radio25_newspaper20": 15.176
+}
