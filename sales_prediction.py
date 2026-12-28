@@ -180,7 +180,31 @@ def main() -> None:
         "example_forecast_tv150_radio25_newspaper20": round(example_prediction, 3),
     }
     (OUTPUT_DIR / "metrics.json").write_text(json.dumps(summary, indent=2))
-    print(f"\nSaved charts and metrics to: {OUTPUT_DIR}")
+
+    # Build a website-style output page and open it in the browser.
+    import webbrowser
+    charts = "".join(
+        f'<figure><img src="{p.name}" alt="{p.stem}"><figcaption>{p.stem.replace("_", " ").title()}</figcaption></figure>'
+        for p in sorted(OUTPUT_DIR.glob("*.png"))
+    )
+    rows = "".join(
+        f"<tr><td>{k.replace('_', ' ').title()}</td><td>{v}</td></tr>"
+        for k, v in summary.items() if not isinstance(v, (dict, list))
+    )
+    html = f"""<!DOCTYPE html><html><head><meta charset='utf-8'>
+    <title>{summary['task']}</title>
+    <style>body{{font-family:-apple-system,Segoe UI,sans-serif;margin:0;background:#f6f7fb;color:#1c1e26}}
+    header{{background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;padding:36px 24px}}
+    main{{max-width:1000px;margin:auto;padding:24px}} .card{{background:#fff;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,.06)}}
+    table{{width:100%;border-collapse:collapse}} td{{padding:8px;border-bottom:1px solid #eee}}
+    figure{{margin:0 0 20px}} img{{width:100%;border-radius:12px}} figcaption{{text-align:center;color:#666;margin-top:6px}}</style></head>
+    <body><header><h1>{summary['task']}</h1><p>CodeAlpha Data Science Internship · Ruthika Jagan</p></header>
+    <main><section class='card'><h2>Results</h2><table>{rows}</table></section>
+    <section class='card'><h2>Charts</h2>{charts}</section></main></body></html>"""
+    dashboard = OUTPUT_DIR / "dashboard.html"
+    dashboard.write_text(html)
+    print(f"\nOpening website output: {dashboard}")
+    webbrowser.open(dashboard.resolve().as_uri())
 
 
 if __name__ == "__main__":
